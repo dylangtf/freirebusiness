@@ -19,7 +19,7 @@ const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;if (!process.env.JWT_SECRET) {  throw new Error('JWT_SECRET environment variable is required and must be set in the environment.');}const JWT_SECRET = process.env.JWT_SECRET;
 
 // Segurança HTTP e CORS
 app.use(helmet());
@@ -194,3 +194,18 @@ app.get('/api/admin/leads', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Servidor Freire Advogados & Associados rodando na porta ${PORT}`);
 });
+
+
+// Admin seed: credentials only from environment variables; skipped when not set.
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+let adminSeed = null;
+if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+  const crypto = require('crypto');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const passwordHash = crypto.scryptSync(ADMIN_PASSWORD, salt, 64).toString('hex');
+  adminSeed = { email: ADMIN_EMAIL, salt, passwordHash, role: 'admin' };
+  console.log('Admin seed created from environment variables for:', ADMIN_EMAIL);
+} else {
+  console.log('Admin seed skipped: ADMIN_EMAIL and ADMIN_PASSWORD environment variables are not set.');
+}
