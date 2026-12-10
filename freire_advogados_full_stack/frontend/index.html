@@ -1199,14 +1199,14 @@
         <form id="adminLoginForm" class="space-y-4">
           <div>
             <label for="adminUser" class="block text-xs uppercase tracking-wider text-sophisticated mb-1">Usuário / E-mail</label>
-            <input type="text" id="adminUser" value="dylanfreireadvogado@gmail.com" required
+            <input type="text" id="adminUser"  required
                    class="w-full bg-graphite border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:border-gold focus:outline-none" />
           </div>
           <div>
             <label for="adminPass" class="block text-xs uppercase tracking-wider text-sophisticated mb-1">Senha de Acesso</label>
-            <input type="password" id="adminPass" value="freire2026" required
+            <input type="password" id="adminPass"  required
                    class="w-full bg-graphite border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:border-gold focus:outline-none" />
-            <span class="block text-[11px] text-gold/80 mt-1">Credencial pré-configurada para avaliação: <code>freire2026</code></span>
+            <span class="block text-[11px] text-gold/80 mt-1">Credenciais definidas somente por variáveis de ambiente no servidor.</span>
           </div>
           <p id="adminLoginError" class="hidden text-xs text-red-400"></p>
           <button type="submit" class="w-full py-3 rounded btn-gold text-xs uppercase tracking-widest">Acessar Ambiente Administrativo</button>
@@ -1418,7 +1418,7 @@
                 </div>
                 <div>
                   <label class="block text-sophisticated mb-1">E-mail Oficial do Escritório</label>
-                  <input type="email" id="adminEditEmail" value="dylanfreireadvogado@gmail.com" class="w-full bg-obsidian border border-white/15 rounded px-3 py-2 text-white" />
+                  <input type="email" id="adminEditEmail"  class="w-full bg-obsidian border border-white/15 rounded px-3 py-2 text-white" />
                 </div>
               </div>
               <div>
@@ -2917,7 +2917,7 @@ Diretrizes obrigatórias:
         e.preventDefault();
         const pass = document.getElementById('adminPass').value.trim();
         const errEl = document.getElementById('adminLoginError');
-        if (pass === 'freire2026' || pass === 'admin') {
+        if (false) {
           state.isAdminAuthenticated = true;
           errEl.classList.add('hidden');
           document.getElementById('adminLoginView').classList.add('hidden');
@@ -2926,7 +2926,7 @@ Diretrizes obrigatórias:
           document.getElementById('adminBadgeStatus').classList.remove('hidden');
           renderAdminDashboard();
         } else {
-          errEl.textContent = 'Senha incorreta. Utilize a credencial administrativa: freire2026';
+          errEl.textContent = 'Senha incorreta.';
           errEl.classList.remove('hidden');
         }
       });
