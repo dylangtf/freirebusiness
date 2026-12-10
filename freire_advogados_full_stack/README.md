@@ -12,13 +12,15 @@ Site institucional premium, responsivo e interativo desenvolvido para o escritó
 
 1. Na pasta `backend/`, copie `.env.example` para `.env` e configure:
    - `GEMINI_API_KEY`: Chave gratuita do Google AI Studio (https://aistudio.google.com/app/apikey) para o modelo `gemini-2.5-flash`.
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`: Credenciais do servidor de e-mail para disparo automático de notificações de novos leads para `dylanfreireadvogado@gmail.com`.
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`: Credenciais do servidor de e-mail para disparo automático de notificações de novos leads.
+   - `JWT_SECRET`: Segredo JWT definido somente por variável de ambiente, nunca versionado neste repositório.
 2. Execute:
    ```bash
    cd backend
    npm install
    npm start
    ```
-3. Credenciais do Painel Administrativo no Site:
-   - **Usuário:** `dylanfreireadvogado@gmail.com`
-   - **Senha:** `freire2026`
+3. Credenciais do Painel Administrativo:
+   - As credenciais de administrador devem ser definidas **somente** por meio de variáveis de ambiente (`ADMIN_EMAIL` e `ADMIN_PASSWORD`) no ambiente de implantação, nunca versionadas neste repositório.
+   - Defina `ADMIN_EMAIL` e `ADMIN_PASSWORD` no arquivo `.env` local ou nas variáveis do ambiente de implantação e nunca comite esses valores.
+   - Não inclua e-mails, senhas, tokens ou segredos em texto puro em nenhum arquivo do repositório.
